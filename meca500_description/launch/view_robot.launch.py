@@ -41,12 +41,18 @@ def generate_launch_description():
     )
 
     # 3. RViz2
+
+    rviz_config = PathJoinSubstitution(
+        [FindPackageShare("meca500_description"), "rviz", "view_robot.rviz"]
+    )
+
     rviz_node = Node(
         package="rviz2",
         executable="rviz2",
         name="rviz2",
         output="log",
-    )
+        arguments=["-d", rviz_config],
+  )
 
     return LaunchDescription(
         [
